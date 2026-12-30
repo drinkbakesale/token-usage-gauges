@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "generated_at": 2000000000,
+  "gauges": {
+    "weekly": {
+      "value": 52,
+      "unit": "% of weekly allowance",
+      "status": "green",
+      "source": "Claude status line, seven-day limit",
+      "observed_at": 2000000000,
+      "reason": null,
+      "quality": "ok",
+      "thresholds": {
+        "low": 80,
+        "yellow": 100,
+        "red": 110
+      },
+      "label": "lamp: where you end up at reset if this week's average pace continues",
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": 2000259200,
+      "projected_percent": 91.0,
+      "basis": "projected",
+      "zones": [
+        [
+          0,
+          45.714
+        ],
+        [
+          62.857,
+          100
+        ]
+      ],
+      "limit_at": null,
+      "count": null
+    },
+    "daily": {
+      "value": null,
+      "unit": "% of today's share",
+      "status": "unknown",
+      "source": "Claude status line, seven-day limit; working hours 7am to 9pm",
+      "observed_at": 2000000000,
+      "reason": "needs a reading from the start of the day; counts from 7am tomorrow",
+      "quality": "warming",
+      "thresholds": {
+        "low": 0.8,
+        "yellow": 1.1,
+        "red": 1.25
+      },
+      "label": "lamp: your pace so far today against today's share",
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": 2000066400.0,
+      "projected_percent": null,
+      "basis": null,
+      "zones": null,
+      "limit_at": null,
+      "count": null
+    },
+    "tokens": {
+      "value": 0.8125000000000001,
+      "unit": "x sustainable pace",
+      "status": "green",
+      "source": "Claude status line, seven-day limit; working hours 7am to 9pm",
+      "observed_at": 2000000000,
+      "reason": null,
+      "quality": "ok",
+      "thresholds": {
+        "low": 0.8,
+        "yellow": 1.1,
+        "red": 1.25
+      },
+      "label": "pace averaged since reset; 42.0M tokens in the last hour on this Mac",
+      "window_seconds": 18000,
+      "coverage_seconds": 0.0,
+      "resets_at": 2000259200,
+      "projected_percent": null,
+      "basis": null,
+      "zones": [
+        [
+          0,
+          0.8
+        ],
+        [
+          1.25,
+          2
+        ]
+      ],
+      "limit_at": null,
+      "count": null
+    },
+    "gpu": {
+      "value": 3,
+      "unit": "% busy",
+      "status": "green",
+      "source": "This Mac, IOAccelerator Device Utilization (busiest device)",
+      "observed_at": 2000000000,
+      "reason": null,
+      "quality": "ok",
+      "thresholds": {
+        "yellow": 60,
+        "red": 85
+      },
+      "label": null,
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": null,
+      "projected_percent": null,
+      "basis": null,
+      "zones": [
+        [
+          85.0,
+          100
+        ]
+      ],
+      "limit_at": null,
+      "count": null
+    },
+    "cpu": {
+      "value": 41.5,
+      "unit": "% busy",
+      "status": "green",
+      "source": "This Mac, aggregate CPU user + system",
+      "observed_at": 2000000000,
+      "reason": null,
+      "quality": "ok",
+      "thresholds": {
+        "yellow": 60,
+        "red": 85
+      },
+      "label": null,
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": null,
+      "projected_percent": null,
+      "basis": null,
+      "zones": [
+        [
+          85.0,
+          100
+        ]
+      ],
+      "limit_at": null,
+      "count": null
+    },
+    "session": {
+      "value": 20,
+      "unit": "% of five-hour allowance",
+      "status": "green",
+      "source": "Claude status line, five-hour limit",
+      "observed_at": 2000000000,
+      "reason": null,
+      "quality": "ok",
+      "thresholds": {
+        "yellow": 65,
+        "red": 85
+      },
+      "label": null,
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": 2000009800,
+      "projected_percent": null,
+      "basis": null,
+      "zones": null,
+      "limit_at": null,
+      "count": null
+    },
+    "controller": {
+      "value": 0.5,
+      "unit": "x in-session tokens",
+      "status": "green",
+      "source": "Build controller database and Claude Code transcripts, last 24 hours",
+      "observed_at": 2000000000,
+      "reason": null,
+      "quality": "ok",
+      "thresholds": {
+        "yellow": 1.0,
+        "red": 1.25
+      },
+      "label": "controller tokens against in-session tokens, last 24 hours",
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": null,
+      "projected_percent": null,
+      "basis": null,
+      "zones": null,
+      "limit_at": null,
+      "count": 3
+    },
+    "agents": {
+      "value": 40,
+      "unit": "brainpower, 0 to 100",
+      "status": "green",
+      "source": "Claude Code transcripts: model and effort over 15 minutes, agents over 3",
+      "observed_at": 2000000000,
+      "reason": null,
+      "quality": "ok",
+      "thresholds": {
+        "yellow": 55,
+        "red": 80
+      },
+      "label": "model and thinking effort, weighted by output",
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": null,
+      "projected_percent": null,
+      "basis": null,
+      "zones": null,
+      "limit_at": null,
+      "count": 2
+    },
+    "fable": {
+      "value": 1,
+      "unit": "% of Fable weekly allowance",
+      "status": "green",
+      "source": "Claude Code /usage, Fable weekly limit",
+      "observed_at": 2000000000,
+      "reason": null,
+      "quality": "ok",
+      "thresholds": {
+        "yellow": 65,
+        "red": 85
+      },
+      "label": null,
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": 2000259200,
+      "projected_percent": null,
+      "basis": null,
+      "zones": null,
+      "limit_at": null,
+      "count": null
+    },
+    "astra": {
+      "value": 31,
+      "unit": "% of Codex weekly allowance",
+      "status": "green",
+      "source": "Codex weekly limit, shared by all its models",
+      "observed_at": 2000000000,
+      "reason": null,
+      "quality": "ok",
+      "thresholds": {
+        "yellow": 65,
+        "red": 85
+      },
+      "label": null,
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": 2000259200,
+      "projected_percent": null,
+      "basis": null,
+      "zones": null,
+      "limit_at": null,
+      "count": null
+    }
+  },
+  "diagnostics": {}
+}

@@ -1,0 +1,414 @@
+{
+ "face": "face-13a73d7c95.webp",
+ "box": [
+  6,
+  26,
+  1998,
+  747
+ ],
+ "gauges": [
+  {
+   "id": "session",
+   "label": "Today left",
+   "max": 100,
+   "rest": 74,
+   "pivot": [
+    283.5,
+    227.2
+   ],
+   "length": 126.4,
+   "anchors": [
+    [
+     0,
+     -71.4
+    ],
+    [
+     25,
+     -25.5
+    ],
+    [
+     50,
+     0.9
+    ],
+    [
+     75,
+     28.1
+    ],
+    [
+     100,
+     73.6
+    ]
+   ],
+   "counter": [
+    249.7,
+    293.1,
+    319.6,
+    312.1
+   ],
+   "hub": {
+    "art": "hub_session-6849ca0939.webp",
+    "box": [
+     264.5,
+     208.1,
+     38.5,
+     38.5
+    ]
+   },
+   "lamp": {
+    "art": {
+     "green": "lamp_session_green-288fbe69c0.webp",
+     "amber": "lamp_session_amber-ccd858f5e4.webp",
+     "red": "lamp_session_red-75ab55f6f4.webp"
+    },
+    "box": [
+     262.0,
+     318.4,
+     42.5,
+     42.5
+    ]
+   }
+  },
+  {
+   "id": "weekly",
+   "label": "Weekly left",
+   "max": 100,
+   "rest": 26,
+   "pivot": [
+    614.5,
+    267.5
+   ],
+   "length": 111.4,
+   "anchors": [
+    [
+     0,
+     -71.6
+    ],
+    [
+     25,
+     -24.6
+    ],
+    [
+     50,
+     0.8
+    ],
+    [
+     75,
+     27.3
+    ],
+    [
+     100,
+     73.2
+    ]
+   ],
+   "counter": [
+    569.9,
+    331.7,
+    655.3,
+    352.5
+   ],
+   "hub": {
+    "art": "hub_weekly-c6f9213612.webp",
+    "box": [
+     595.7,
+     248.5,
+     37.9,
+     37.9
+    ]
+   },
+   "lamp": {
+    "art": {
+     "green": "lamp_weekly_green-25b626e552.webp",
+     "amber": "lamp_weekly_amber-9f633c7bd2.webp",
+     "red": "lamp_weekly_red-6856cfe6ee.webp"
+    },
+    "box": [
+     589.3,
+     358.1,
+     41.9,
+     41.9
+    ]
+   }
+  },
+  {
+   "id": "tokens",
+   "label": "Burn rate",
+   "max": 2,
+   "rest": 1.0,
+   "pivot": [
+    1001.0,
+    288.1
+   ],
+   "length": 183.9,
+   "anchors": [
+    [
+     0,
+     -90.0
+    ],
+    [
+     0.5,
+     -45.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.5,
+     45.0
+    ],
+    [
+     2.0,
+     90.0
+    ]
+   ],
+   "counter": [
+    958.6,
+    369.3,
+    1037.6,
+    391.0
+   ],
+   "hub": {
+    "art": "hub_tokens-052569ede1.webp",
+    "box": [
+     979.3,
+     266.5,
+     43.8,
+     43.8
+    ]
+   },
+   "lamp": {
+    "art": {
+     "green": "lamp_tokens_green-aac3cc2a0b.webp",
+     "amber": "lamp_tokens_amber-1c297da95a.webp",
+     "red": "lamp_tokens_red-dfb9914bd6.webp"
+    },
+    "box": [
+     977.7,
+     404.4,
+     45.7,
+     45.7
+    ]
+   }
+  },
+  {
+   "id": "controller",
+   "label": "Builder / Session",
+   "max": 1.5,
+   "rest": 1.0,
+   "pivot": [
+    1389.6,
+    267.8
+   ],
+   "length": 124.3,
+   "anchors": [
+    [
+     0,
+     -74.3
+    ],
+    [
+     0.5,
+     -25.3
+    ],
+    [
+     0.75,
+     -0.4
+    ],
+    [
+     1.0,
+     24.4
+    ],
+    [
+     1.5,
+     73.3
+    ]
+   ],
+   "counter": [
+    1364.2,
+    336.7,
+    1414.6,
+    357.0
+   ],
+   "hub": {
+    "art": "hub_controller-115044ca9f.webp",
+    "box": [
+     1370.5,
+     248.9,
+     38.4,
+     38.4
+    ]
+   },
+   "lamp": {
+    "art": {
+     "green": "lamp_controller_green-acc4111594.webp",
+     "amber": "lamp_controller_amber-11a5413ae8.webp",
+     "red": "lamp_controller_red-3f8f7c809f.webp"
+    },
+    "box": [
+     1368.2,
+     359.9,
+     42.4,
+     42.4
+    ]
+   }
+  },
+  {
+   "id": "agents",
+   "label": "Brainpower",
+   "max": 100,
+   "rest": 50,
+   "pivot": [
+    1723.3,
+    227.2
+   ],
+   "length": 120.8,
+   "anchors": [
+    [
+     0,
+     -74.0
+    ],
+    [
+     33.333333333333336,
+     -24.7
+    ],
+    [
+     66.66666666666667,
+     24.7
+    ],
+    [
+     100,
+     74.0
+    ]
+   ],
+   "counter": [
+    1699.1,
+    295.1,
+    1749.7,
+    314.5
+   ],
+   "hub": {
+    "art": "hub_agents-bc94ebc185.webp",
+    "box": [
+     1704.8,
+     208.4,
+     37.0,
+     37.0
+    ]
+   },
+   "lamp": {
+    "art": {
+     "green": "lamp_agents_green-bc7756d33b.webp",
+     "amber": "lamp_agents_amber-24c7fac21b.webp",
+     "red": "lamp_agents_red-51a775c0d7.webp"
+    },
+    "box": [
+     1703.0,
+     317.5,
+     40.9,
+     40.9
+    ]
+   }
+  }
+ ],
+ "bars": [
+  {
+   "id": "fable",
+   "label": "Fable left",
+   "anchors": [
+    [
+     0,
+     369.0
+    ],
+    [
+     25,
+     457.7
+    ],
+    [
+     50,
+     553.7
+    ],
+    [
+     75,
+     652.7
+    ],
+    [
+     100,
+     754.7
+    ]
+   ],
+   "span": [
+    533,
+    569
+   ],
+   "counter": [
+    540,
+    573,
+    638,
+    596
+   ]
+  },
+  {
+   "id": "astra",
+   "label": "Astra left",
+   "anchors": [
+    [
+     0,
+     1243.7
+    ],
+    [
+     25,
+     1342.7
+    ],
+    [
+     50,
+     1439.7
+    ],
+    [
+     75,
+     1539.3
+    ],
+    [
+     100,
+     1633.0
+    ]
+   ],
+   "span": [
+    533,
+    569
+   ],
+   "counter": [
+    1432,
+    573,
+    1529,
+    596
+   ]
+  }
+ ],
+ "toggles": [
+  {
+   "id": "eco",
+   "box": [
+    865,
+    488,
+    88,
+    134
+   ],
+   "art": {
+    "up": "toggle_eco_up-b7de2d3d0c.webp",
+    "down": "toggle_eco_down-6289770e39.webp"
+   }
+  },
+  {
+   "id": "boost",
+   "box": [
+    1046,
+    485,
+    88,
+    134
+   ],
+   "art": {
+    "up": "toggle_boost_up-b7de2d3d0c.webp",
+    "down": "toggle_boost_down-6289770e39.webp"
+   }
+  }
+ ]
+}

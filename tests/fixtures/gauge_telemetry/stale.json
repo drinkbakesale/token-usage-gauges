@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "generated_at": 2000000000,
+  "gauges": {
+    "weekly": {
+      "value": null,
+      "unit": "% of weekly allowance",
+      "status": "unknown",
+      "source": "Claude status line, seven-day limit",
+      "observed_at": 1999998800,
+      "reason": "last subscription reading is over 15 minutes old",
+      "quality": "stale",
+      "thresholds": {
+        "low": 80,
+        "yellow": 100,
+        "red": 110
+      },
+      "label": null,
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": 2000259200,
+      "projected_percent": null,
+      "basis": null,
+      "zones": null,
+      "limit_at": null,
+      "count": null
+    },
+    "daily": {
+      "value": null,
+      "unit": "% of today's share",
+      "status": "unknown",
+      "source": "Claude status line, seven-day limit; working hours 7am to 9pm",
+      "observed_at": 1999998800,
+      "reason": "last subscription reading is over 15 minutes old",
+      "quality": "stale",
+      "thresholds": {
+        "low": 0.8,
+        "yellow": 1.1,
+        "red": 1.25
+      },
+      "label": "lamp: your pace so far today against today's share",
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": 2000066400.0,
+      "projected_percent": null,
+      "basis": null,
+      "zones": null,
+      "limit_at": null,
+      "count": null
+    },
+    "tokens": {
+      "value": null,
+      "unit": "x sustainable pace",
+      "status": "unknown",
+      "source": "Claude status line, seven-day limit; working hours 7am to 9pm",
+      "observed_at": 1999998800,
+      "reason": "last subscription reading is over 15 minutes old",
+      "quality": "stale",
+      "thresholds": {
+        "low": 0.8,
+        "yellow": 1.1,
+        "red": 1.25
+      },
+      "label": "pace; 42.0M tokens in the last hour on this Mac",
+      "window_seconds": 18000,
+      "coverage_seconds": 0,
+      "resets_at": 2000259200,
+      "projected_percent": null,
+      "basis": null,
+      "zones": null,
+      "limit_at": null,
+      "count": null
+    },
+    "gpu": {
+      "value": null,
+      "unit": "% busy",
+      "status": "unknown",
+      "source": "This Mac, IOAccelerator Device Utilization (busiest device)",
+      "observed_at": 1999998800,
+      "reason": "last measurement is over 15 minutes old",
+      "quality": "stale",
+      "thresholds": {
+        "yellow": 60,
+        "red": 85
+      },
+      "label": null,
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": null,
+      "projected_percent": null,
+      "basis": null,
+      "zones": null,
+      "limit_at": null,
+      "count": null
+    },
+    "cpu": {
+      "value": null,
+      "unit": "% busy",
+      "status": "unknown",
+      "source": "This Mac, aggregate CPU user + system",
+      "observed_at": 1999998800,
+      "reason": "last measurement is over 15 minutes old",
+      "quality": "stale",
+      "thresholds": {
+        "yellow": 60,
+        "red": 85
+      },
+      "label": null,
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": null,
+      "projected_percent": null,
+      "basis": null,
+      "zones": null,
+      "limit_at": null,
+      "count": null
+    },
+    "session": {
+      "value": null,
+      "unit": "% of five-hour allowance",
+      "status": "unknown",
+      "source": "Claude status line, five-hour limit",
+      "observed_at": 1999998800,
+      "reason": "last five-hour reading is over 15 minutes old",
+      "quality": "stale",
+      "thresholds": {
+        "yellow": 65,
+        "red": 85
+      },
+      "label": null,
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": 2000009800,
+      "projected_percent": null,
+      "basis": null,
+      "zones": null,
+      "limit_at": null,
+      "count": null
+    },
+    "controller": {
+      "value": null,
+      "unit": "x in-session tokens",
+      "status": "unknown",
+      "source": "Build controller database and Claude Code transcripts, last 24 hours",
+      "observed_at": 1999998800,
+      "reason": "last count is over 15 minutes old",
+      "quality": "stale",
+      "thresholds": {
+        "yellow": 1.0,
+        "red": 1.25
+      },
+      "label": null,
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": null,
+      "projected_percent": null,
+      "basis": null,
+      "zones": null,
+      "limit_at": null,
+      "count": null
+    },
+    "agents": {
+      "value": null,
+      "unit": "brainpower, 0 to 100",
+      "status": "unknown",
+      "source": "Claude Code transcripts: model and effort over 15 minutes, agents over 3",
+      "observed_at": 1999998800,
+      "reason": "last count is over 15 minutes old",
+      "quality": "stale",
+      "thresholds": {
+        "yellow": 55,
+        "red": 80
+      },
+      "label": null,
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": null,
+      "projected_percent": null,
+      "basis": null,
+      "zones": null,
+      "limit_at": null,
+      "count": null
+    },
+    "fable": {
+      "value": null,
+      "unit": "% of Fable weekly allowance",
+      "status": "unknown",
+      "source": "Claude Code /usage, Fable weekly limit",
+      "observed_at": 1999998800,
+      "reason": "last usage reading is over 15 minutes old",
+      "quality": "stale",
+      "thresholds": {
+        "yellow": 65,
+        "red": 85
+      },
+      "label": null,
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": 2000259200,
+      "projected_percent": null,
+      "basis": null,
+      "zones": null,
+      "limit_at": null,
+      "count": null
+    },
+    "astra": {
+      "value": null,
+      "unit": "% of Codex weekly allowance",
+      "status": "unknown",
+      "source": "Codex weekly limit, shared by all its models",
+      "observed_at": 1999998800,
+      "reason": "last usage reading is over 15 minutes old",
+      "quality": "stale",
+      "thresholds": {
+        "yellow": 65,
+        "red": 85
+      },
+      "label": null,
+      "window_seconds": null,
+      "coverage_seconds": null,
+      "resets_at": 2000259200,
+      "projected_percent": null,
+      "basis": null,
+      "zones": null,
+      "limit_at": null,
+      "count": null
+    }
+  },
+  "diagnostics": {}
+}
