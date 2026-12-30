@@ -5,6 +5,7 @@ import Carbon.HIToolbox
 import Cocoa
 import ServiceManagement
 import WebKit
+import SwiftUI
 
 /// Serves the export folder to the page, so its relative fetches work without a server.
 final class Export: NSObject, WKURLSchemeHandler {
@@ -15,7 +16,8 @@ final class Export: NSObject, WKURLSchemeHandler {
     func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
         let url = task.request.url!
         let file = root.appendingPathComponent(url.path).standardizedFileURL
-        let data = file.path.hasPrefix(root.path + "/") ? try? Data(contentsOf: file) : nil
+        let source = url.path == "/telemetry.json" ? GaugeRuntime.snapshot : file
+        let data = file.path.hasPrefix(root.path + "/") ? try? Data(contentsOf: source) : nil
         let headers = ["Content-Type": Self.types[file.pathExtension] ?? "application/octet-stream",
                        "Cache-Control": "no-store"]
         task.didReceive(HTTPURLResponse(url: url, statusCode: data == nil ? 404 : 200, httpVersion: "HTTP/1.1", headerFields: headers)!)
@@ -42,7 +44,7 @@ final class Button: NSView {
     override func hitTest(_ point: NSPoint) -> NSView? { frame.contains(point) ? self : nil }
 }
 
-final class Widget: NSObject, NSApplicationDelegate, WKNavigationDelegate {
+final class Widget: NSObject, NSApplicationDelegate, WKNavigationDelegate, NSWindowDelegate {
     /// The picture's place (x, y, width, height) and its switches, as the build wrote them.
     var frame: [Double] = [0, 0, 2004, 750]
     var switches: [(String, NSRect)] = []
@@ -69,11 +71,8 @@ final class Widget: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     }
 
     func flip(_ name: String) {
-        guard ["eco", "boost"].contains(name),
-              let command = Bundle.main.infoDictionary?["GaugeMode"] as? String else { return }
-        let task = Process()
-        task.executableURL = URL(fileURLWithPath: "/bin/sh")
-        task.arguments = ["-c", "\(command) \(name)"]
+        guard ["eco", "boost"].contains(name), GaugeRuntime.accounts.contains("claude") else { return }
+        let task = GaugeRuntime.process(["mode", name])
         task.terminationHandler = { [weak self] done in
             DispatchQueue.main.async {
                 if done.terminationStatus != 0 { NSSound.beep() }
@@ -94,9 +93,41 @@ final class Widget: NSObject, NSApplicationDelegate, WKNavigationDelegate {
 
     func applicationDidFinishLaunching(_ note: Notification) {
         settings.register(defaults: ["outWidth": 1350.0, "tucked": false])
-        let info = Bundle.main.infoDictionary!
-        let export = URL(fileURLWithPath: info["GaugeExport"] as! String)
+        if GaugeRuntime.accounts.isEmpty || CommandLine.arguments.contains("--setup") {
+            setUp()
+        } else {
+            startDashboard()
+        }
+    }
 
+    var setupWindow: NSWindow?
+    @objc func setUp() {
+        if setupWindow == nil {
+            let window = NSWindow(contentViewController: NSHostingController(rootView: SetupView(model: SetupModel(self))))
+            window.title = "Set Up Gauges"
+            window.styleMask = [.titled, .closable, .miniaturizable]
+            window.isReleasedWhenClosed = false
+            window.delegate = self
+            window.center()
+            setupWindow = window
+        }
+        panel?.orderOut(nil)
+        tab?.orderOut(nil)
+        setupWindow?.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+    }
+    func windowWillClose(_ notification: Notification) {
+        setupWindow = nil
+        if GaugeRuntime.accounts.isEmpty { NSApp.terminate(nil); return }
+        if panel == nil { startDashboard() }
+        else { show(); rebuildMenu() }
+    }
+    func finishSetup() {
+        settings.set(false, forKey: "tucked")
+        setupWindow?.close()
+    }
+    func startDashboard() {
+        let export = GaugeRuntime.dashboard
         let config = WKWebViewConfiguration()
         config.setURLSchemeHandler(Export(export), forURLScheme: "gauges")
         // An overlay is never "active", and must be current the moment the screen is looked at.
@@ -157,17 +188,21 @@ final class Widget: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     // Keep ownership of this process so Quit also stops background usage checks.
     var collector: Process?
     func collect() {
-        guard collector?.isRunning != true,
-              let command = Bundle.main.infoDictionary?["GaugeCollector"] as? String else { return }
-        let task = Process()
-        task.executableURL = URL(fileURLWithPath: "/bin/sh")
-        task.arguments = ["-c", "exec /usr/bin/env PATH=/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin \(command)"]
-        task.standardOutput = FileHandle.nullDevice
-        task.standardError = FileHandle.nullDevice
+        guard collector?.isRunning != true, !GaugeRuntime.accounts.isEmpty else { return }
+        let task = GaugeRuntime.process(["collector"])
         do {
             try task.run()
             collector = task
         } catch { NSLog("Could not start collector: %@", error.localizedDescription) }
+    }
+
+    func restartCollector() {
+        if let task = collector, task.isRunning {
+            task.terminationHandler = { [weak self] _ in
+                DispatchQueue.main.async { self?.collect() }
+            }
+            task.terminate()
+        } else { collect() }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -205,7 +240,7 @@ final class Widget: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     func listenForHotKey() {
         var pressed = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
         InstallEventHandler(GetApplicationEventTarget(), { _, _, _ in
-            DispatchQueue.main.async { widget.toggle() }
+            DispatchQueue.main.async { (NSApp.delegate as? Widget)?.toggle() }
             return noErr
         }, 1, &pressed, nil, nil)
         RegisterEventHotKey(UInt32(kVK_ANSI_G), UInt32(controlKey | optionKey), EventHotKeyID(signature: 0x47415547, id: 1),
@@ -227,6 +262,7 @@ final class Widget: NSObject, NSApplicationDelegate, WKNavigationDelegate {
             add(size.0, #selector(resize(_:)), on: settings.double(forKey: "outWidth") == Double(size.1), tag: index)
         }
         menu.addItem(.separator())
+        add("Set Up Gauges…", #selector(setUp))
         add("Open at login", #selector(atLogin), on: SMAppService.mainApp.status == .enabled)
         add("Quit", #selector(quit))
         item.menu = menu
@@ -267,8 +303,13 @@ final class Widget: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     }
 }
 
-let app = NSApplication.shared
-let widget = Widget()
-app.delegate = widget
-app.setActivationPolicy(.accessory)
-app.run()
+@main
+struct GaugeApplication {
+    static func main() {
+        let app = NSApplication.shared
+        let widget = Widget()
+        app.delegate = widget
+        app.setActivationPolicy(.accessory)
+        withExtendedLifetime(widget) { app.run() }
+    }
+}

@@ -4,25 +4,23 @@ A macOS menu bar widget that shows how much of your Claude Code allowance remain
 
 ![Dashboard in demo mode with five dials, two usage bars and two switches](docs/dashboard.png)
 
-## Try the dashboard
-
-Open [dashboard/index.html](dashboard/index.html) from a local checkout in a browser and choose **demo**. Drag the sliders to move the needles. Demo values are fictional. The **live** view needs a running collector and a local server or the Mac app.
-
 ## Install the widget
 
-Use a Mac with Python 3.11 or newer, Xcode Command Line Tools (`swiftc` and `codesign`), and Claude Code with an existing `~/.claude/settings.json`. Tested on macOS 15.5 with Python 3.11. The bundled dashboard needs no Node, pip packages, compiler checkout or image generation.
+1. **[Download Gauge Widget for Mac](https://github.com/drinkbakesale/token-usage-gauges/releases/latest/download/Gauge-Widget-macOS.zip)**. Unzip it, move **Gauge Widget** to Applications and open it. Quit an older copy first.
+2. Choose **Claude Code**, **Codex**, or both. If needed, use **Install** for the provider’s instructions or **Sign in** to open its login flow in Terminal. Return to the wizard and click **Check again**.
+3. Leave **Open Gauge Widget when I log in** checked for automatic startup, or turn it off. Choose **Connect and check**, review the live readings, then choose **Show gauges**.
 
-```sh
-git clone https://github.com/drinkbakesale/token-usage-gauges.git
-cd token-usage-gauges
-python3 setup_widget.py --dry-run
-python3 setup_widget.py
-open "$HOME/Applications/Gauge Widget.app"
-```
+The download includes the runtime and dashboard for Apple silicon and Intel Macs running macOS 14 or newer. The app is locally signed and has no Apple notarization. If macOS blocks it, verify the source and review [Apple’s guidance for downloaded apps](https://support.apple.com/en-us/102445). Repository access is required for this private download.
 
-Setup builds and locally signs the app, copies the dashboard and collector into your home directory, and wraps Claude Code's `statusLine.command`. It keeps your existing command and passes its output through. Quit an earlier copy before installing an update. Running setup again preserves the last snapshot.
+![First launch with both tools signed in, using simulated accounts](docs/setup.png)
 
-Start a fresh Claude Code session and let its status line refresh. The widget collects once a minute. **Control–Option–G** hides or shows the gauges. The ⏲ menu changes the size, enables launch at login, or quits the app and stops its collector.
+The wizard checks for the [Claude Code](https://code.claude.com/docs/en/quickstart) and [Codex](https://developers.openai.com/codex/cli/) command-line tools on this Mac. Desktop apps alone may leave a tool marked **Install**. Sign in directly with the provider. The wizard asks for no API keys and saves only the connected tool names in its connection file.
+
+**Control–Option–G** hides or shows the dashboard. The ⏲ menu changes the size and startup setting. Choose **Set Up Gauges…** there to change accounts or check readings again. Quitting stops the widget’s collector.
+
+## Try the dashboard without connecting
+
+Open `dashboard/index.html` from a local checkout in a browser and choose **demo**. The sliders use fictional values. The live view needs a running collector and the Mac app or a local server.
 
 ## Connect the readings
 
@@ -34,7 +32,11 @@ Start a fresh Claude Code session and let its status line refresh. The widget co
 | Fable | The Fable-specific limit in Claude Code's usage cache, when available. |
 | Astra | The primary rate-limit window returned by the signed-in Codex app server. Its duration depends on the account. |
 
-The collector looks for `~/.local/bin/claude` and `~/.local/bin/codex`. For a CLI installed elsewhere, link its executable into that directory if the name is free. Sign in to each CLI you use. The collector asks the CLIs for usage every five minutes, which can contact Anthropic and OpenAI. It reads local session logs for counts. It keeps private state under `~/.local/state/gauge-telemetry` and writes aggregate readings to `~/.local/share/skeuoui-review/gauges/telemetry.json`.
+The wizard looks in `~/.local/bin`, the standard Homebrew locations, `~/.npm-global/bin`, Volta, Bun and nvm. It checks the selected limits through the CLIs every five minutes, which can contact Anthropic and OpenAI. The local readings refresh every minute.
+
+Connecting Claude Code wraps `statusLine.command` in `~/.claude/settings.json`, creating the file if necessary. It keeps any existing command, reads local session logs for counts and checks for a recent all-models weekly usage reading. If weekly usage is missing, start a fresh Claude Code session and let its status line refresh. Connecting only Codex skips Claude settings and logs. Only the Astra bar draws from Codex.
+
+Private state lives in `~/.local/state/gauge-telemetry`. The current aggregate readings go to `~/.local/share/skeuoui-review/gauges/telemetry.json`.
 
 An absent needle can mean a missing source, a reading older than 15 minutes, or too little history. Today may need the next 7 am baseline. A missing optional source leaves the other gauges working.
 
@@ -42,13 +44,22 @@ An absent needle can mean a missing source, a reading older than 15 minutes, or 
 
 ## Remove the widget
 
-Turn off any active ECO or BOOST switch and **Open at login**, then quit from the ⏲ menu. From this checkout, run
+From the ⏲ menu, choose **Set Up Gauges… → Disconnect…**. This restores the prior Claude status line and active ECO or BOOST settings, stops monitoring, and requests removal from login items. It leaves the provider accounts signed in. Move the app to the Trash. Private history stays on disk so existing sessions can finish. See the [operating guide](docs/gauge-telemetry.md) for paths and manual setup.
+
+## Build from source
+
+With Python 3.11+ and Xcode Command Line Tools installed, double-click **Set Up Gauges.command** in a checkout. It builds the widget in `~/Applications` and opens the wizard. Alternatively run `python3 setup_widget.py` and open the app. Only this source edition depends on the local Python installation.
+
+For a standalone ZIP, use a clean virtual environment based on a universal2 Python.org interpreter with its license file. The release build used Python 3.13.5 and PyInstaller 6.22.3.
 
 ```sh
-python3 -m scripts.gauge_cluster.install uninstall
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install pyinstaller==6.22.3
+scripts/gauge_cluster/widget/package.sh
 ```
 
-This restores the earlier status line. Move `~/Applications/Gauge Widget.app` to the Trash. Private state and dashboard files remain so existing sessions can finish. See the [operating guide](docs/gauge-telemetry.md) for manual collection, paths, and troubleshooting.
+The output is `dist/Gauge-Widget-macOS.zip`.
 
 ## Rebuild and test on macOS
 

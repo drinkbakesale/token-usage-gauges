@@ -100,6 +100,12 @@ class Paths:
         self.wrapper = self.app / WRAPPER
         self.manifest = self.state / MANIFEST
 
+    def copy_runtime(self):
+        _copy_app(self)
+
+    def wrapper_hash(self):
+        return hashlib.sha256((SOURCE / WRAPPER).read_bytes()).hexdigest()
+
     def command(self, original) -> str:
         return " ".join([
             shlex.quote(self.python), "-I", shlex.quote(str(self.wrapper)),
@@ -155,12 +161,12 @@ def install(paths: Paths, dry_run=False) -> dict:
             "installed_command": command, "app_dir": str(paths.app),
             "start_command": paths.start_command(), "dry_run": dry_run,
             "settings_changed": current != command,
-            "wrapper_sha256": hashlib.sha256((SOURCE / WRAPPER).read_bytes()).hexdigest()}
+            "wrapper_sha256": paths.wrapper_hash()}
     if dry_run:
         return plan
 
     paths.state.mkdir(parents=True, exist_ok=True, mode=0o700)
-    _copy_app(paths)
+    paths.copy_runtime()
     atomic_write_json(paths.manifest, {
         "settings_path": str(paths.settings), "installed_command": command,
         "original_command": original, "wrapper_sha256": plan["wrapper_sha256"]})

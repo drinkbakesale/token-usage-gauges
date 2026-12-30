@@ -102,7 +102,8 @@ def add_sample(history, sample, now) -> list:
 class Collector:
     def __init__(self, state_dir, out_dir, projects_dir, config=None,
                  runner=sources.run_command, clock=time.time, controller_db=CONTROLLER_DB,
-                 usage_limits=None, settings_path=None, **limits):
+                 usage_limits=None, settings_path=None, monitor_claude=True, **limits):
+        self.monitor_claude = monitor_claude
         self.controller_db = os.path.expanduser(controller_db)
         telemetry.effective_thresholds(config)  # reject bad bands before any work
         self.state_dir = Path(state_dir)
@@ -122,13 +123,13 @@ class Collector:
         except BlockingIOError:
             self._lock.close()
             raise AlreadyRunning(f"another collector is using {self.state_dir}") from None
-        self.history = read_json(self.state_dir / "history.json")
+        self.history = read_json(self.state_dir / "history.json") if monitor_claude else []
         if not isinstance(self.history, list):
             self.history = []
         self.usage = Usage(self.projects_dir, clock)
         self.usage_limits, self.settings_path = usage_limits, settings_path
         self.tail = TranscriptTail(self.projects_dir,
-                                   read_json(self.state_dir / "transcripts.json"), **limits)
+                                   read_json(self.state_dir / "transcripts.json"), **limits) if monitor_claude else None
 
     def close(self):
         self._lock.close()
@@ -150,6 +151,10 @@ class Collector:
 
     def tick(self) -> dict:
         """Collect once and publish; raises OSError if the snapshot cannot be written."""
+        if not self.monitor_claude:
+            snapshot = telemetry.assemble_snapshot(self.usage_limits.readings(), [], self.config, self.clock())
+            atomic_write_json(self.out_dir / SNAPSHOT_NAME, snapshot, 0o644)
+            return snapshot
         readings = {"tokens": self._tokens(),
                     "cpu": sources.cpu_reading(self.runner, self.clock),
                     "gpu": sources.gpu_reading(self.runner, self.clock),
@@ -162,7 +167,13 @@ class Collector:
         spool = read_json(self.state_dir / "subscription.json", MAX_SPOOL)
         if isinstance(spool, dict):
             readings["session"] = spool.get("five_hour")
-        self.history = add_sample(self.history, _sample(spool, now), now)
+        sample = _sample(spool, now)
+        # A signed-in account can have a fresh all-models reading before the first status redraw.
+        cached = _sample(readings.get("weekly_cache"), now)
+        if cached and cached["resets_at"] > now and now - cached["observed_at"] <= 900:
+            if not sample or sample["observed_at"] < cached["observed_at"]:
+                sample = cached
+        self.history = add_sample(self.history, sample, now)
         self._save("history.json", self.history)
         self._save("transcripts.json", self.tail.state)
         diagnostics = dict(self.tail.stats, history_samples=len(self.history))
@@ -199,7 +210,7 @@ def parser() -> argparse.ArgumentParser:
     return args
 
 
-def main(argv=None) -> int:
+def main(argv=None, *, connections=None) -> int:
     args = parser().parse_args(argv)
     if not (math.isfinite(args.period) and args.period >= MIN_PERIOD):
         print(f"--period must be at least {MIN_PERIOD} seconds", file=sys.stderr)
@@ -214,7 +225,8 @@ def main(argv=None) -> int:
         state_dir = Path(args.state_dir).expanduser()
         claude_home = Path(args.claude_home).expanduser()
         collector = Collector(state_dir, Path(args.out_dir).expanduser(), claude_home / "projects", config,
-                              usage_limits=Limits(claude_home.parent, state_dir),
+                              usage_limits=Limits(claude_home.parent, state_dir, connections=connections),
+                              monitor_claude=connections is None or "claude" in connections,
                               settings_path=claude_home / "settings.json")
     except (ValueError, AlreadyRunning, OSError) as error:
         print(error, file=sys.stderr)

@@ -114,10 +114,13 @@ keeps working; delete it once no session does.
 
 ## Browser view
 
-After widget setup, run this command to serve the installed dashboard locally while the collector is running.
+The widget loads its dashboard directly from the app bundle. To see the same readings in a browser, run the following from a checkout while the widget is running. The temporary directory holds a copy of the page and a link to the latest snapshot.
 
 ```sh
-python3 -m http.server 8765 --bind 127.0.0.1 --directory "$HOME/.local/share/skeuoui-review/gauges"
+VIEW="$(mktemp -d)"
+cp -R dashboard/assets dashboard/app.js dashboard/index.html "$VIEW/"
+ln -s "$HOME/.local/share/skeuoui-review/gauges/telemetry.json" "$VIEW/telemetry.json"
+python3 -m http.server 8765 --bind 127.0.0.1 --directory "$VIEW"
 ```
 
 Open [the live dashboard](http://127.0.0.1:8765/) to see reading details. Press Control-C to stop serving. Keep the private state directory outside the web root.
@@ -197,9 +200,7 @@ A gauge without a trustworthy value is neutral ("unavailable", "warming" or
 
 ## Limitations
 
-- The subscription figure arrives only when Claude Code redraws a status line
-  and includes `rate_limits.seven_day`. With no active session for 15 minutes,
-  the weekly, today and usage-rate gauges go stale. It can be absent entirely.
+- The weekly allowance comes from the newest valid Claude Code seven-day status line or fresh all-models weekly usage cache. When neither is current, the weekly, today and usage-rate gauges go stale after 15 minutes.
 - The capture time is not proof that Claude's servers recalculated then. With
   several sessions open, one may report an older, lower figure. A session
   repeating its own old figure is ignored, but a lower figure seen for the first
